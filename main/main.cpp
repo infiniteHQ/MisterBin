@@ -14,6 +14,12 @@ public:
         "file_bin", MisterBin::open_binary_editor, "View",
         "View this binary file", MisterBin::get_path("resources/icons/edit.png")));
 
+    // Toolbars items
+    this->add_toolbar_handler(ToolbarHandlerInterface(MisterBin::open_binary_converter, "Binary converter", "Create hardware profile", "Utilities", MisterBin::get_path("assets/resources/icons/converter.png")));
+
+    this->add_toolbar_topic_logo("Utilities", MisterBin::get_path("assets/resources/icons/tools.png"));
+    
+    this->set_toolbar_main_logo_path(MisterBin::get_path("assets/resources/icons/misterbin.png"));
     this->set_credits_file(MisterBin::get_path("CREDITS"));
     this->add_documentation("Take the editor", "Edit a txt file",
                             MisterBin::get_path("docs/main.md"));

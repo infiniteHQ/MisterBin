@@ -97,3 +97,19 @@ void MisterBin::open_binary_editor(const std::string &path) {
   Cherry::AddAppWindow(inst->GetAppWindow());
   MisterBin::get_current_context()->m_binary_editor_instances.push_back(inst);
 }
+
+void MisterBin::open_binary_converter() {
+  auto ctx = MisterBin::get_current_context();
+  if (!ctx) {
+    return;
+  }
+
+  static unsigned s_converter_counter = 0;
+  const std::string window_name =
+      "Binary converter####conv" + std::to_string(s_converter_counter++);
+
+  auto inst = ModuleUI::BinaryConverterAppWindow::Create(window_name);
+  Cherry::AddAppWindow(inst->GetAppWindow());
+  ctx->m_binary_converter_instances.push_back(inst);
+
+}

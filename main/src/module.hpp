@@ -5,6 +5,7 @@
 #include "core/binary_session.hpp"
 #include "core/decoders.hpp"
 #include "../ui/instances/binary_editor/binary_editor.hpp"
+#include "../ui/instances/binary_converter/binary_converter.hpp"
 
 #ifndef MISTERBIN_HPP
 #define MISTERBIN_HPP
@@ -14,6 +15,7 @@ struct Context {
   std::shared_ptr<ModuleInterface> m_interface;
   std::shared_ptr<DecoderRegistry> m_registry;
   std::vector<std::shared_ptr<ModuleUI::BinaryEditorAppWindow>> m_binary_editor_instances;
+  std::vector<std::shared_ptr<ModuleUI::BinaryConverterAppWindow>> m_binary_converter_instances;
 };
 } // namespace MisterBin
 
@@ -38,6 +40,7 @@ MISTERBIN_API bool is_binary_file(const std::string &path);
 
 // Editors
 MISTERBIN_API void open_binary_editor(const std::string &path);
+MISTERBIN_API void open_binary_converter();
 
 // Sessions and decoders
 MISTERBIN_API std::shared_ptr<BinarySession> create_binary_session(const std::string &path);

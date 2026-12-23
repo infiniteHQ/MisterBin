@@ -1,6 +1,6 @@
 #include "./src/module.hpp"
 
-class infintiehq_codeedit : public ModuleInterface {
+class infintiehq_misterbin : public ModuleInterface {
 public:
   std::shared_ptr<MisterBin::Context> ctx;
 
@@ -10,9 +10,10 @@ public:
     auto m = ModuleInterface::get_editor_module_by_name(this->name());
     MisterBin::get_current_context()->m_interface = m;
 
-    this->add_content_browser_item_handler(ItemHandlerInterface(
-        "file_bin", MisterBin::open_binary_editor, "View",
-        "View this binary file", MisterBin::get_path("resources/icons/edit.png")));
+    this->add_content_browser_item_handler(
+        ItemHandlerInterface("file_bin", MisterBin::open_binary_editor, "View",
+                             "View this binary file",
+                             MisterBin::get_path("resources/icons/edit.png")));
 
     // Toolbars items
     this->add_toolbar_handler(ToolbarHandlerInterface(MisterBin::open_binary_converter, "Binary converter", "Create hardware profile", "Utilities", MisterBin::get_path("assets/resources/icons/converter.png")));
@@ -49,8 +50,8 @@ public:
 
 #ifdef _WIN32
 extern "C" __declspec(dllexport) ModuleInterface *create_em() {
-  return new infintiehq_codeedit();
+  return new infintiehq_misterbin();
 }
 #else
-extern "C" ModuleInterface *create_em() { return new infintiehq_codeedit(); }
+extern "C" ModuleInterface *create_em() { return new infintiehq_misterbin(); }
 #endif

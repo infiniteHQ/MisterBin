@@ -43,7 +43,7 @@ void InspectorWindow::draw() {
       }
       tip("Click to copy");
       ImGui::SameLine(0.0f, 0.0f);
-      push_mono(m_state->mono_font, kUiScale);
+      push_mono(m_state->mono_font, 0.50f);
       ImGui::TextUnformatted(f.value.c_str());
       pop_mono(m_state->mono_font);
       ImGui::PopID();

@@ -70,7 +70,7 @@ void FormatWindow::draw() {
         s.select_range(f.offset, f.length);
         m_state->scroll_to_cursor = true;
       }
-      push_mono(m_state->mono_font, kUiScale);
+      push_mono(m_state->mono_font, 0.50f);
       ImGui::PushStyleColor(ImGuiCol_Text, p.muted);
       ImGui::TableSetColumnIndex(2);
       ImGui::Text("0x%llX", static_cast<unsigned long long>(f.offset));

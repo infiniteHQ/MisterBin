@@ -145,7 +145,9 @@ inline ImU32 field_color(int index, int alpha) {
 
 inline void toolbar_separator() {
   CherryGUI::PushStyleColor(ImGuiCol_Separator, Cherry::HexToRGBA("#444444AA"));
+  CherryStyle::RemoveMarginY(3.0f);
   CherryGUI::Separator();
+  CherryStyle::AddMarginY(3.0f);
   CherryGUI::PopStyleColor();
 }
 

@@ -37,7 +37,7 @@ void DisassemblyWindow::draw() {
     return;
   }
 
-  push_mono(m_state->mono_font, kUiScale);
+  push_mono(m_state->mono_font, 0.50f);
   if (ImGui::BeginTable("##disasm", 3,
                         ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
                             ImGuiTableFlags_Resizable |

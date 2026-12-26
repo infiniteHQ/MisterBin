@@ -89,16 +89,19 @@ void BinaryEditorAppWindow::render_toolbar() {
   ImGui::BeginDisabled(!s.document().is_dirty());
   CherryNextComponent.SetProperty("padding_y", "6.0f");
   CherryNextComponent.SetProperty("padding_x", "10.0f");
+  CherryStyle::AddMarginY(1.0f);
   if (CherryKit::ButtonImageText(
           "Save", GetPath("resources/imgs/icons/misc/icon_save.png"))
           .GetDataAs<bool>("isClicked")) {
     s.save();
   }
+  CherryStyle::RemoveMarginY(1.0f);
   tip("Ctrl+S");
   ImGui::EndDisabled();
 
   ImGui::BeginDisabled(!s.can_undo());
   flat_next_button();
+  CherryStyle::AddMarginY(1.0f);
   if (CherryKit::ButtonImageText(
           "Undo", GetPath("resources/imgs/icons/misc/icon_undo.png"))
           .GetDataAs<bool>("isClicked")) {
@@ -106,11 +109,13 @@ void BinaryEditorAppWindow::render_toolbar() {
       m_state->scroll_to_cursor = true;
     }
   }
+  CherryStyle::RemoveMarginY(1.0f);
   tip("Ctrl+Z");
   ImGui::EndDisabled();
 
   ImGui::BeginDisabled(!s.can_redo());
   flat_next_button();
+  CherryStyle::AddMarginY(1.0f);
   if (CherryKit::ButtonImageText(
           "Redo", GetPath("resources/imgs/icons/misc/icon_redo.png"))
           .GetDataAs<bool>("isClicked")) {
@@ -118,6 +123,7 @@ void BinaryEditorAppWindow::render_toolbar() {
       m_state->scroll_to_cursor = true;
     }
   }
+  CherryStyle::RemoveMarginY(1.0f);
   tip("Ctrl+Y");
   ImGui::EndDisabled();
 
@@ -126,10 +132,14 @@ void BinaryEditorAppWindow::render_toolbar() {
   ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(9.0f, 4.0f));
   ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 4.0f);
 
+  CherryStyle::AddMarginY(3.0f);
+
   if (segment("Browse", !s.edit_mode())) {
     s.set_edit_mode(false);
   }
+
   tip("Browse without changing bytes");
+
   ImGui::BeginDisabled(s.read_only());
   if (segment("Edit", s.edit_mode(), kOrange, kOnBright)) {
     s.set_edit_mode(true);
@@ -143,6 +153,7 @@ void BinaryEditorAppWindow::render_toolbar() {
     s.set_read_only(read_only);
   }
 
+  CherryStyle::RemoveMarginY(3.0f);
   toolbar_separator();
 
   ImGui::SetNextItemWidth(160.0f);
@@ -150,6 +161,9 @@ void BinaryEditorAppWindow::render_toolbar() {
     ImGui::SetKeyboardFocusHere();
     m_state->focus_goto = false;
   }
+
+  CherryStyle::AddMarginY(4.0f);
+
   if (ImGui::InputTextWithHint("##goto", "Go to hex (Ctrl+G)", m_goto_buf,
                                sizeof(m_goto_buf),
                                ImGuiInputTextFlags_EnterReturnsTrue |
@@ -174,6 +188,7 @@ void BinaryEditorAppWindow::render_toolbar() {
   ImGui::SetNextItemWidth(90.0f);
   ImGui::Combo("##theme", &g_theme, "Auto\0Dark\0Light\0");
 
+  CherryStyle::RemoveMarginY(4.0f);
   ImGui::PopStyleVar(2);
 }
 
